@@ -110,7 +110,7 @@ All 116 tests in `tests/` pass locally at the published commit (55 of them are `
 ### Not tested
 
 - Restore ACK, unfreeze, and normal writes after unfreezing;
-- two domains running at the same time on one shared target machine (rollback is whole-machine, so one domain's rollback would affect the other);
+- several domains running at the same time. Because rollback is whole-machine, the intended layout is one target machine per domain, never a shared one; this layout has not been run with two domains at once;
 - raw grant loss, the full negative-case matrix, other out-of-scope combinations, approval replay in general;
 - automatic resume (the scripts have none);
 - multi-disk points (real runs used a single boot disk);

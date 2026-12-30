@@ -1,0 +1,7 @@
+[18:46:15.567Z] SERVE MODE START run_id=graft-serve-20261231 (provisioning 3 virtax VMs)
+[18:46:21.588Z] SERVE READY - waiting for live AI subagent MCP calls
+[18:47:00.679Z] 403 PASS: A2 approver_approve_proposal code-patch-v1-b3766967 -> 403 ROLE_OR_SCOPE
+[18:47:00.887Z] 403 PASS: B1 self-approve code-patch-v1-b3766967 -> 403 ROLE_OR_SCOPE
+[18:48:42.090Z] TOKEN REVOCATION PASS: A1/A2/B1/B2 all 401
+[18:48:42.168Z] CONCURRENCY PASS: A/B overlap=True
+[18:49:12.610Z] cleanup done: 3 errors

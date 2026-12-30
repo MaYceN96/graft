@@ -1,5 +1,13 @@
 # graft —— 先审批再落地、写坏了整机回到原样（virtax）
 
+> **让 AI agent 直接改真机器，而不用先信任它。**
+>
+> graft 是「AI 写好了改动」和「改动上线」之间的那道安全层。每一份改动（配置、文档、代码补丁）都由一个 agent 写、另一个 agent 审，绑定到确切哈希，只写一次，经两条通道读回；运行时一旦出问题，**整台机器**回到写入前那一刻。全部跑在 virtax 上。
+>
+> **主打实测（2026-12-31，virtax 真机，实时）：** 四个独立 AI agent（文档一写一审、代码一写一审）**同时**跑两个域。没有人提示审批方要打回，两位审批 agent 自己找出 v1 的缺陷并写明理由打回；写方修改重交，放行后的改动写入并通过读回校验；一个只在运行时才出错的补丁被自动整机回滚，机器状态哈希与写入前一致。跨域审批和自批都被服务端拒绝。运行全程没有人工步骤。证据与 2 分 59 秒终端录屏见 [`evidence/live-ai-serve-20261231/`](evidence/live-ai-serve-20261231/)。
+>
+> **为什么重要：** 想让 agent 碰生产环境，任何团队都需要这道闸：配置发布、运维手册、文档与制度更新、代码热修。agent 以机器速度干活，人只定规则、只看说不清的情况。graft 面向真实的生产变更流程而建，不是玩具。
+
 > English: [README.md](README.md)
 
 **演示视频（2 分 29 秒，virtax 真机运行）：** https://drive.google.com/file/d/1ms6RN0XG9GA-xgwn4tm9Uy_B7SwcYiGc/view
@@ -65,6 +73,10 @@ python3 scripts/prepare-multiseat.py --config /PRIVATE/multiseat-deploy.json
 python3 scripts/run-multiseat-p0-demo.py --config /PRIVATE/p0-demo.json
 # 文档流程：打回 → 重交 → 跨域审批被拒 → 放行 → 写入 → verified
 python3 examples/doc-flow/run_doc_flow.py --config /PRIVATE/doc-flow.json
+# AI 实时演示：两个域同时跑，四个单角色 MCP 进程，AI agent 经命令队列发出调用
+python3 scripts/run-showcase-serve.py --out-dir /PRIVATE/out --ipc-dir /PRIVATE/ipc
+# 同一双域流程的本地版，不需要 vx、不花云资源
+python3 scripts/run-showcase.py --mode mock --out-dir /tmp/showcase-out
 ```
 
 操作者另需启动控制器（`python3 -m contractdemo.multiseat_controller --config /PRIVATE/controller.json`），并创建机器、网络和 port route；步骤与清理规则见 `docs/multiseat-p0-runbook.md`。
@@ -84,13 +96,14 @@ python3 examples/doc-flow/run_doc_flow.py --config /PRIVATE/doc-flow.json
 - 作用域凭据与封存校验：`contractdemo/multiseat_auth.py`、`contractdemo/multiseat_cj.py`；
 - virtax 适配与执行器：`contractdemo/vx_adapter.py`、`contractdemo/real_*.py`；
 - 部署与演示脚本：`scripts/`、`examples/`；
+- 双域实时演示：`contractdemo/showcase_runner.py`、`contractdemo/showcase_fixtures.py`、`scripts/run-showcase*.py`；
 - 测试：`tests/`（本地与 `FAKE_VX_ONLY`）。
 
 赛前既有：团队此前的契约协议与词表工作是语义来源，本仓不主张其代码，也不作为 virtax 运行证据。
 
 ## 已实测（virtax 真机）
 
-每条只代表该次运行，证据不跨次平移。证据包由团队私下保存，这里给出 SHA-256 以便日后核对。时间为 UTC+08:00。
+每条只代表该次运行，证据不跨次平移。证据包由团队私下保存（2026-12-31 那次已公开在 `evidence/`），这里给出 SHA-256 以便核对。时间为 UTC+08:00。
 
 - **2026-12-26 最小闭环。** 写入后注入受控字节错误；从 P0（单 boot 盘）回滚，替代机启动，旧机围栏，route 切换；公网与直读均回到写入前内容。`rolled_back`。证据 `721be2edc1265b83a93dfd11d54e32643aac06818bed2ded286332f850b78f79`。
 - **2026-12-27 三机三网。** 三个角色服务 `/health` 均 200；审核方调 `POST /seal` 被拒 `403 ROLE_OR_ENDPOINT`。提交方直连 target 超时，我们不把超时归因于网络隔离。本次无写入。证据 `c8ba3b2eac2700dabcf2b9d34a560d17eb4ce137b1e613a3683987dd1f3aecb3`。
@@ -101,16 +114,19 @@ python3 examples/doc-flow/run_doc_flow.py --config /PRIVATE/doc-flow.json
 - **2026-12-30 08:20 两个 AI agent 经单角色 MCP 接力。** 两个 AI agent 分别持有提议、审批角色凭据，经 `--mcp-role` 操作，越权由服务端拒绝；流程节奏由人工协调。提议方 agent 封存 v1、重交 v2，尝试放行被拒 `403 ROLE_OR_SCOPE`（`rcpt_1e3443af30c04b32b20fe02fa5f96ef5`）；审批方 agent 打回 v1（`rcpt_e77c8bf9d2bb4666af2f0d569b12a648`）、放行 v2（`rcpt_9ee32a232878486e8f91274c509fa191`）。注入失败 → `rolled_back`，替代机 generation 2，直读回到写入前哈希。随后吊销两把 agent 凭据（`rcpt_81c2298c65014961bfaf2ea9d7b5c005`），两位用旧 token 均得 `401 AUTH_INVALID`。raw token 在各自主机生成、从未离开本机，只登记 verifier。范围限制：本次只直读，未经 route 切换读回。证据 `23efbdd0b150c6b187bc719ad28280c49208a747ec5a6953d429aff6bc7488ec`。
 - **2026-12-30 21:21 文档流程与跨域审批。** 核心代码未改，驱动脚本 `examples/doc-flow/run_doc_flow.py`。方案文档 v1 被打回（`rcpt_418e3d7594b741d0ae895e571e000f51`）；执行 v1 被拒 `STATE_CONFLICT`；v2 指回 v1 重交。作用域为另一个域（`DOC_Y`）的审批凭据经 HTTPS 向在线控制器审批 v2，被拒 `403 ROLE_OR_SCOPE`。`DOC_X` 审批方放行 v2（`rcpt_2a5f4c8330b64927af09d12b7394f54a`）；冻结、捕获 point、发放资格、写入 v2；直读与经 virtax port route 读回均等于审批时的哈希 `a0e5fba26333ca969717a96b7ef7590ed3e59930c66fdd46b1fbc6cd4ead4134`；账本 `verified`。范围限制：`DOC_Y` 凭据由操作员主机发出，未部署到独立机器；写入后未解冻。证据 `43d4da6a7d7185ff796c415991dd86f98ed485b9f57c055ffff038c0900ba4d8`。
 
-发布版代码与上述真机运行所用提交相比，只改了注释、文档字符串、一个复核标签字符串（`OPERATOR_REVIEW_REQUIRED`）和一个测试文件名，行为不变。
+- **2026-12-31 02:46 四个 AI agent、两个域同时、实时。** run `graft-serve-20261231`，`mode=serve`。控制器、三台 virtax 执行机（每域一台，外加回滚轮一台）和四个单角色 MCP 进程常驻运行，四个 AI agent（文档写方 A1、文档审方 A2、代码写方 B1、代码审方 B2）各自只调用自己的 MCP 进程，各持一把启动时签发、结束时吊销的作用域 token（随后四把均 `401`）。录屏时间线：v1 于 44.8 秒 / 45.1 秒封存；A2 于 78.7 秒打回文档方案（缺 Rollback Plan 和 Verification），B2 于 91.2 秒打回代码补丁（`count=1` 输出 "1 items"）；写方于 103.6 秒 / 116.0 秒重交；审方于 126.8 秒 / 138.1 秒放行。文档 v2、代码 v2 写入并 `verified`（直读与网内读回一致；执行机内单测通过）。第三份代码补丁 v3 审查通过但运行时失败 → 自动从 P0 整机回滚到替代机，`rolled_back`，写入前后哈希一致。探针：A2 审批代码提案 → `403 ROLE_OR_SCOPE`；B1 自批 → `403 ROLE_OR_SCOPE`。两条流程时间上重叠。v1 缺陷由写方 agent 有意埋入，审方事先不知情。范围限制：AI agent 本身不在 virtax 机器内运行，调用经宿主机上的命令队列到达各自 MCP 进程；本次读回走网内通道，未经 port route；403 探针为脚本发起。证据已公开在本仓，`evidence_bundle.json` SHA-256 `5acf3146f54b5eb7d224f210d9d43b3eaf925fb49abf14a060e7d22a4c4b525c`，录屏 `showcase.cast` SHA-256 `1d7321aad7cb22044a5fcaea70ef053ff47473f06fa7dd82bd1c0f52bc393538`。
+
+发布版代码与上述真机运行所用提交相比，只改了注释、文档字符串、一个复核标签字符串（`OPERATOR_REVIEW_REQUIRED`）和一个测试文件名，以及演示脚本里文档字符串中的主机名和一个内网 IP 默认值（改为从 `VIRTAX_API` 读取），其余行为不变。
 
 ### 本地测试（非真机证据）
 
-发布版本下 `tests/` 全部 116 项本地通过（其中 `test_multiseat*.py` 55 项）。本地结果不替代上面的真机回执。
+发布版本下 `tests/` 全部 118 项本地通过（其中 `test_multiseat*.py` 55 项）。本地结果不替代上面的真机回执。
 
 ### 未测
 
 - Restore ACK、解冻，以及解冻后的正常写入；
-- 多个域同时运行。回滚是整机的，所以设计上每个域各用一台执行机、不共用；这种布局尚未在两个域同时运行下实测；
+- 两个以上的域同时运行，以及多个域共用一台执行机（设计上每域一台；回滚是整机的）；
+- AI agent 各自住在自己的 virtax 机器内运行；
 - raw grant 丢失、完整负向矩阵、其他越权组合、一般情形下的审批重放；
 - 自动断点续跑（脚本没有）；
 - 多盘 point（真机只用单 boot 盘）；

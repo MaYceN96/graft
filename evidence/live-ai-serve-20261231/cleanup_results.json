@@ -1,0 +1,42 @@
+{
+  "deleted": {
+    "disks": [],
+    "machines": [
+      "mch_9e33537968821c5c4f63",
+      "mch_37ed70a13e485d02d6f6",
+      "mch_949b09050f66c518648a"
+    ],
+    "networks": [
+      "net_70ee156abd7806839ffe",
+      "net_76dc4187884abaf0cf48"
+    ],
+    "points": [
+      "pnt_f259c2e06ed01e701b94",
+      "pnt_e4f7e1f0b187fc504ed3",
+      "pnt_e7ab5bb80b4a005065c5"
+    ],
+    "ports": [
+      "prt_d811e0d09e6c442dc7a9",
+      "prt_f1e19fb668bb151c3e0b",
+      "prt_47cd4c26070ef6f13623",
+      "prt_d76b440f24aa5c3558ed"
+    ]
+  },
+  "errors": [
+    {
+      "error": "vx failed (4) ['machine', 'remove', 'mch_37891c9f0fa4a6ecc7d6']: error: the machine cannot do this in the phase it is in\n  phase: running\n  toward: stopped\n ",
+      "id": "mch_37891c9f0fa4a6ecc7d6",
+      "kind": "machines"
+    },
+    {
+      "error": "vx failed (4) ['disk', 'remove', 'dsk_68bf8ba20406d211d0ba']: error: a machine has the disk as a block\n  disk: dsk_68bf8ba20406d211d0ba\n  machine: mch_37891c9f0fa4a6ecc7d6\n ",
+      "id": "dsk_68bf8ba20406d211d0ba",
+      "kind": "disks"
+    },
+    {
+      "error": "vx failed (4) ['network', 'remove', 'net_6469309fb051172ae5cf']: error: machines still have nets on the network\n  network: net_6469309fb051172ae5cf\n ",
+      "id": "net_6469309fb051172ae5cf",
+      "kind": "networks"
+    }
+  ]
+}

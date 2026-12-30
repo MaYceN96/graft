@@ -1,0 +1,106 @@
+{
+  "actor_provenance": {
+    "A1_doc_proposer": "real_ai_subagent (live serve mode)",
+    "A2_doc_approver": "real_ai_subagent (live serve mode, unhinted)",
+    "B1_code_proposer": "real_ai_subagent (live serve mode)",
+    "B2_code_approver": "real_ai_subagent (live serve mode, unhinted)",
+    "cross_domain_and_self_approve_403": "deterministic_security_probe",
+    "p0_snapshot_clone_rollback": "target_executor (real virtax point + disk copy + fence)",
+    "target_apply_and_unit_tests": "target_executor (real virtax 0.1.21 VMs)"
+  },
+  "cleanup_error_count": 3,
+  "completed_at": "2026-12-30T18:49:12.610605Z",
+  "concurrent_overlap": true,
+  "flow_times": {
+    "code": {
+      "ended_at": "2026-12-30T18:48:42.036770Z",
+      "started_at": "2026-12-30T18:47:00.466326Z"
+    },
+    "doc": {
+      "ended_at": "2026-12-30T18:48:36.246493Z",
+      "started_at": "2026-12-30T18:47:00.250856Z"
+    }
+  },
+  "flows": {
+    "flow_a_doc": {
+      "execution": {
+        "before_sha256": "bbc86ccfc8aa42f9ebe459c9c18878ab3c336b4f4e548978d01b1bc7900022c3",
+        "desired_after_sha256": "974ab791ea14909a503f18c32821ef8d624500ad30ee787118acf652bf5715d2",
+        "direct_readback_sha256": "974ab791ea14909a503f18c32821ef8d624500ad30ee787118acf652bf5715d2",
+        "execution_id": "exec_cde5e112611e49d1896696b7965c8673",
+        "http_readback_channel": "vm_http_net",
+        "http_readback_sha256": "974ab791ea14909a503f18c32821ef8d624500ad30ee787118acf652bf5715d2",
+        "outcome": "verified",
+        "point_id": "pnt_e7ab5bb80b4a005065c5",
+        "port_id": "prt_d76b440f24aa5c3558ed",
+        "restore_state": "writes_restored",
+        "target_machine_id": "mch_37891c9f0fa4a6ecc7d6"
+      },
+      "logical_target_id": "DOC_TARGET_b3766967",
+      "v2_proposal_id": "doc-plan-v2-b3766967"
+    },
+    "flow_b_code": {
+      "execution": {
+        "before_sha256": "327dc091719d810ec6b22a26c3769a60d8a4175f6c19f1ff91efb6f9caa79fe5",
+        "desired_after_sha256": "41b6fee859337b758a8173d485f12a210fdc1cfe780cb1da38346991f3419cc5",
+        "direct_readback_sha256": "41b6fee859337b758a8173d485f12a210fdc1cfe780cb1da38346991f3419cc5",
+        "execution_id": "exec_26d02dd6882f45a58db78e79665766eb",
+        "http_readback_channel": "vm_http_net",
+        "http_readback_sha256": "41b6fee859337b758a8173d485f12a210fdc1cfe780cb1da38346991f3419cc5",
+        "outcome": "verified",
+        "point_id": "pnt_e4f7e1f0b187fc504ed3",
+        "port_id": "prt_47cd4c26070ef6f13623",
+        "restore_state": "writes_restored",
+        "target_machine_id": "mch_37ed70a13e485d02d6f6",
+        "target_unit_test": {
+          "actor_type": "target_executor",
+          "message": "All unit assertions passed on target VM",
+          "passed": true
+        }
+      },
+      "logical_target_id": "CODE_TARGET_b3766967",
+      "p0_logical_target_id": "CODE_P0_TARGET_b3766967",
+      "p0_rollback": {
+        "after_rollback_http_channel": "vm_http_net",
+        "after_rollback_http_sha256": "327dc091719d810ec6b22a26c3769a60d8a4175f6c19f1ff91efb6f9caa79fe5",
+        "after_rollback_sha256": "327dc091719d810ec6b22a26c3769a60d8a4175f6c19f1ff91efb6f9caa79fe5",
+        "bad_runtime_sha256": "c72c194367a2b7637aeb9f8731ee594dc33262de5d458baf336dca118a03d38b",
+        "before_equals_after": true,
+        "before_sha256": "327dc091719d810ec6b22a26c3769a60d8a4175f6c19f1ff91efb6f9caa79fe5",
+        "execution_id": "exec_6713fd802e454641875f0f915b4894ec",
+        "old_machine_id": "mch_949b09050f66c518648a",
+        "outcome": "rolled_back",
+        "point_id": "pnt_f259c2e06ed01e701b94",
+        "proposal_id": "code-p0-v3-b3766967",
+        "recovery_id": "rec_b29ea5733d024ba6b2e758ee3f8fe815",
+        "replacement_machine_id": "mch_9e33537968821c5c4f63"
+      },
+      "v2_proposal_id": "code-patch-v2-b3766967"
+    }
+  },
+  "ledger_event_count": 50,
+  "mode": "serve",
+  "run_id": "graft-serve-20261231",
+  "schema": "graft-showcase-evidence-v2",
+  "security_checks": {
+    "cross_domain_a2_on_b": {
+      "actor_type": "deterministic_security_probe",
+      "error": "ROLE_OR_SCOPE",
+      "http_status": 403,
+      "proposal_id": "code-patch-v1-b3766967"
+    },
+    "self_approval_b1": {
+      "actor_type": "deterministic_security_probe",
+      "error": "ROLE_OR_SCOPE",
+      "http_status": 403,
+      "proposal_id": "code-patch-v1-b3766967"
+    }
+  },
+  "tier_label": "apex_live_serve_realtime_ai",
+  "token_revocation": {
+    "a1": 401,
+    "a2": 401,
+    "b1": 401,
+    "b2": 401
+  }
+}

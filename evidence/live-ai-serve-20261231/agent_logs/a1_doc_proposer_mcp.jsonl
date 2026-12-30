@@ -1,0 +1,2 @@
+{"agent": "A1", "at": "2026-12-30T18:47:00.250681Z", "http_status": 200, "proposal_id": "doc-plan-v1-b3766967", "proposal_state": null, "role": "proposer", "tool": "proposer_seal_proposal"}
+{"agent": "A1", "at": "2026-12-30T18:47:59.007171Z", "http_status": 200, "proposal_id": "doc-plan-v2-b3766967", "proposal_state": null, "role": "proposer", "tool": "proposer_resubmit_proposal"}

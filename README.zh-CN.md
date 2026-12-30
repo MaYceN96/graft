@@ -121,6 +121,6 @@ python3 examples/doc-flow/run_doc_flow.py --config /PRIVATE/doc-flow.json
 
 ## 许可证
 
-TODO
+MIT，见 [LICENSE](LICENSE)。不依赖第三方包；演示用的来宾机镜像为公开的 `python:3.12-slim`。
 
 virtax 是第三方平台，其原生能力归 virtax 所有；本项目只主张上文所述的编排与闸门。

@@ -121,6 +121,6 @@ All 116 tests in `tests/` pass locally at the published commit (55 of them are `
 
 ## License
 
-TODO
+MIT — see [LICENSE](LICENSE). No third-party packages; the demo guests use the public `python:3.12-slim` image.
 
 virtax is a third-party platform and its native capabilities belong to virtax. This project only claims the orchestration and gates described above.

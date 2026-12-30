@@ -1,0 +1,25 @@
+{
+  "vx": "/ABSOLUTE/PATH/TO/vx",
+  "controller_url": "https://<CONTROLLER_PUBLIC_IPV4>:<PORT>",
+  "controller_ca": "/PRIVATE/controller.pem",
+  "setup_log": "/PRIVATE/setup-events.jsonl",
+  "roles": {
+    "proposer": {
+      "machine": "mch_<PROPOSER>",
+      "token_file": "/PRIVATE/proposer.tok",
+      "port": 8080
+    },
+    "approver": {
+      "machine": "mch_<APPROVER>",
+      "token_file": "/PRIVATE/approver.tok",
+      "port": 8080
+    },
+    "target": {
+      "machine": "mch_<TARGET>",
+      "token_file": "/PRIVATE/target.tok",
+      "port": 8080,
+      "logical_target_id": "CONTRACT",
+      "before_content": "before\n"
+    }
+  }
+}

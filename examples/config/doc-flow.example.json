@@ -1,0 +1,22 @@
+{
+  "vx": "/ABSOLUTE/PATH/TO/vx",
+  "ledger_file": "/PRIVATE/ledger.jsonl",
+  "registry_file": "/PRIVATE/registry.json",
+  "source_machine": "mch_<TARGET>",
+  "logical_target_id": "DOC_X",
+  "resource_id": "FILE_DOC_X",
+  "before_content": "# Plan library (DOC_X)\n\nNo final version yet.\n",
+  "doc_v1_file": "examples/doc-flow/doc-v1.md",
+  "doc_v2_file": "examples/doc-flow/doc-v2.md",
+  "reject_reason": "Review rejected v1: missing cost cap and untested-scope section; revise and resubmit.",
+  "proposer_token_file": "/PRIVATE/proposer.tok",
+  "approver_token_file": "/PRIVATE/approver.tok",
+  "approver_y_token_file": "/PRIVATE/approver_y.tok",
+  "approver_y_scope": "DOC_Y",
+  "controller_ca": "/PRIVATE/controller.pem",
+  "controller_url": "https://<CONTROLLER_PUBLIC_IPV4>:<PORT>",
+  "route_url": "http://<PUBLIC_ROUTE_HOST>:<PORT>",
+  "run_id": "<RUN_ID>",
+  "proposal_id": "<RUN_ID>-doc-01",
+  "results_out": "/PRIVATE/doc-results.json"
+}

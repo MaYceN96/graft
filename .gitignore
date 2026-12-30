@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.env
+*.key
+*.pem
+*secret*
+*token*
+evidence/runs/
+tmp/
+
+# Local-only fake runner scratch
+.demo-*/
+demo-state/

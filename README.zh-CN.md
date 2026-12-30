@@ -2,7 +2,7 @@
 
 > English: [README.md](README.md)
 
-**演示视频（≤3 分钟，在 virtax 上录制）：** TODO
+**演示视频（2 分 29 秒，virtax 真机运行）：** https://drive.google.com/file/d/1ms6RN0XG9GA-xgwn4tm9Uy_B7SwcYiGc/view
 **参赛：** virtax Holiday Hackathon（2026-12-21 → 2027-01-02）
 **使用的 virtax 版本：** 0.1.21
 

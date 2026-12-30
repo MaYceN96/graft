@@ -2,7 +2,7 @@
 
 > 中文说明见 [README.zh-CN.md](README.zh-CN.md).
 
-**Demo video (≤3 min, recorded on virtax):** TODO
+**Demo video (2:29, real runs on virtax):** https://drive.google.com/file/d/1ms6RN0XG9GA-xgwn4tm9Uy_B7SwcYiGc/view
 **Built for:** virtax Holiday Hackathon (2026-12-21 → 2027-01-02)
 **virtax version used:** 0.1.21
 

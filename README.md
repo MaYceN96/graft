@@ -1,8 +1,8 @@
 # graft — approved changes with whole-machine rollback, on virtax
 
-> **Let AI agents change real machines, without having to trust them.**
+> **Let AI agents ship changes to real machines at machine speed: every change reviewed, and any bad write undone in one step.**
 >
-> graft is the safety layer between "an AI wrote a change" and "the change is live". Every change (a config, a document, a code patch) is written by one agent, reviewed by another, bound to an exact hash, written once, read back through two channels, and if it breaks at runtime the **whole machine** is rewound to the moment before the write. All of it runs on virtax.
+> graft is the fast, reversible path from "an AI wrote a change" to "the change is live". Every change (a config, a document, a code patch) is written by one agent, reviewed by another, bound to an exact hash, written once, read back through two channels, and if it breaks at runtime the **whole machine** is rewound to the moment before the write. All of it runs on virtax.
 >
 > **Headline run (2026-12-31, real virtax, real time):** four independent AI agents, a writer and a reviewer for documents and a writer and a reviewer for code, worked two domains **at the same time**. Neither reviewer was told to reject anything; both caught the defect in v1 on their own and sent it back with a written reason. The writers fixed it and resubmitted, the approved changes were written and verified, and a patch that only failed at runtime was rolled back automatically, with the machine's state hash identical to before. Cross-domain approval and self-approval were refused by the server. No human step during the run. Evidence and the 2 m 59 s terminal recording: [`evidence/live-ai-serve-20261231/`](evidence/live-ai-serve-20261231/).
 >
